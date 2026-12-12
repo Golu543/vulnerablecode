@@ -80,7 +80,7 @@ class UnfurlVersionRangePipeline(VulnerableCodePipeline):
             ):
                 update_successful_unfurl_date.append(impact.pk)
                 continue
-            if purl.type not in FETCHCODE_SUPPORTED_ECOSYSTEMS:
+            if purl.type != "nginx" and purl.type not in FETCHCODE_SUPPORTED_ECOSYSTEMS:
                 continue
             if purl.type not in RANGE_CLASS_BY_SCHEMES:
                 continue

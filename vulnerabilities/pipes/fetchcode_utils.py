@@ -36,6 +36,7 @@ goproxy client is too strict for unfurl:
 """
 
 import logging
+import re
 from traceback import format_exc as traceback_format_exc
 from typing import Callable
 from typing import Optional
@@ -51,6 +52,7 @@ GOPROXY_URL = "https://proxy.golang.org"
 GO_RELEASES_URL = "https://go.dev/dl/?mode=json&include=all"
 # Hosting sites that are never themselves Go modules.
 GO_VCS_ROOTS = {"github.com", "gitlab.com", "bitbucket.org", "gopkg.in"}
+NGINX_DOWNLOAD_URL = "https://nginx.org/en/download.html"
 
 _GO_RELEASE_VERSIONS = None
 
@@ -68,6 +70,9 @@ def get_versions(purl: Union[PackageURL, str], logger: Callable = None):
     """
     if isinstance(purl, str):
         purl = PackageURL.from_string(purl)
+
+    if purl.type == "nginx":
+        return get_nginx_versions(logger)
 
     if purl.type not in FETCHCODE_SUPPORTED_ECOSYSTEMS:
         return
@@ -271,3 +276,20 @@ def fetch_golang_version_list(module: str) -> Optional[str]:
         response.raise_for_status()
         return response.text
     return None
+
+
+def get_nginx_versions(logger: Callable = None) -> Set[str]:
+    """
+    Return published nginx version strings from nginx.org download page.
+    """
+    try:
+        response = requests.get(NGINX_DOWNLOAD_URL, timeout=30)
+        response.raise_for_status()
+        return set(re.findall(r"nginx-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz", response.text))
+    except Exception as e:
+        if logger:
+            logger(
+                f"Error while fetching nginx versions from {NGINX_DOWNLOAD_URL}: {e!r} \n {traceback_format_exc()}",
+                level=logging.ERROR,
+            )
+        return set()
