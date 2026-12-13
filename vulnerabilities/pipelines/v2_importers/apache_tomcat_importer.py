@@ -258,6 +258,7 @@ def to_version_ranges_maven(version_item, fixed_version):
 
 @dataclasses.dataclass(order=True)
 class TomcatAdvisoryData:
+    """Parsed Apache Tomcat security advisory data."""
     cve: str
     summary: str
     fixed_in: str

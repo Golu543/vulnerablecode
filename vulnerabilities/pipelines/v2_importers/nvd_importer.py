@@ -141,6 +141,7 @@ def to_advisories(cve_data):
 
 @attr.attributes
 class CveItem:
+    """Container for an NVD CVE item and conversion to advisories."""
     cve_item = attr.attrib(default=attr.Factory(dict), type=dict)
 
     @classmethod

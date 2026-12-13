@@ -28,6 +28,7 @@ from vulnerabilities.severity_systems import GENERIC
 
 
 class GentooImporterPipeline(VulnerableCodeBaseImporterPipelineV2):
+    """Pipeline-based importer for Gentoo Linux Security Advisories (GLSA)."""
     repo_url = "git+https://anongit.gentoo.org/git/data/glsa.git"
     spdx_license_expression = "CC-BY-SA-4.0"
     datasource_id = "gentoo"

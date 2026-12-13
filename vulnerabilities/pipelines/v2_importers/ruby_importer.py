@@ -35,6 +35,7 @@ logger = logging.getLogger(__name__)
 
 
 class RubyImporterPipeline(VulnerableCodeBaseImporterPipelineV2):
+    """Pipeline-based importer for Ruby Advisory DB advisories."""
     license_url = "https://github.com/rubysec/ruby-advisory-db/blob/master/LICENSE.txt"
     repo_url = "git+https://github.com/rubysec/ruby-advisory-db"
     importer_name = "Ruby Importer"

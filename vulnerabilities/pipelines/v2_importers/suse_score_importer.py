@@ -18,6 +18,7 @@ from vulnerabilities.utils import fetch_yaml
 
 
 class SUSESeverityScoreImporterPipeline(VulnerableCodeBaseImporterPipelineV2):
+    """Pipeline-based importer for SUSE CVE CVSS severity scores."""
     spdx_license_expression = "CC-BY-4.0"
     datasource_id = "suse_score"
     license_url = "https://ftp.suse.com/pub/projects/security/yaml/LICENSE"

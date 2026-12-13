@@ -22,6 +22,7 @@ logger = logging.getLogger(__name__)
 
 
 class OSSFuzzImporterPipeline(VulnerableCodeBaseImporterPipelineV2):
+    """Pipeline-based importer for OSS-Fuzz vulnerability data."""
     pipeline_id = "oss_fuzz_importer_v2"
     spdx_license_expression = "CC-BY-4.0"
     license_url = "https://github.com/google/oss-fuzz-vulns/blob/main/LICENSE"

@@ -67,6 +67,7 @@ class NginxImporterPipeline(VulnerableCodeBaseImporterPipelineV2):
 
 
 class NginxAdvisory(NamedTuple):
+    """Parsed advisory record for an Nginx vulnerability."""
     advisory_id: str
     aliases: list
     summary: str

@@ -24,6 +24,7 @@ from vulnerabilities.utils import get_advisory_url
 
 
 class RetireDotnetImporterPipeline(VulnerableCodeBaseImporterPipelineV2):
+    """Pipeline-based importer for Retire.NET vulnerability data."""
     license_url = "https://github.com/RetireNet/Packages/blob/master/LICENSE"
     spdx_license_expression = "MIT"
     repo_url = "git+https://github.com/RetireNet/Packages/"
